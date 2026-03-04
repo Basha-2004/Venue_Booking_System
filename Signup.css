@@ -1,0 +1,218 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: url('Background.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.back-button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: white; /* Text color */
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none; /* Remove underline */
+    padding: 10px 20px; /* Padding for better appearance */
+    background-color: #D3BCEB; /* Background color */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor */
+    display: flex; /* Display as a block */
+    flex-direction: row;
+    margin: 25px 0px 0px 35px; /* Space above */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:hover {
+    background-color: #A085BF; /* Darker on hover */
+}
+
+img {
+    height: 20vh;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.icon-close {
+    position: relative; /* Change to fixed */
+    top: 20px; /* Adjust top position */
+    right: -200px; /* Adjust right position */
+    width: 40px;
+    height: 40px;
+    background: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #fff;
+    margin-bottom: 10px;
+    z-index: 10; /* Ensure it appears above other elements */
+}
+
+
+form {
+    background-color: #A085BF;
+    padding: 20px;
+    border-radius: 20px;
+    width: 450px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    color: white;
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight: 550;
+}
+
+/* Input container */
+.input-container {
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.input-container i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 18px;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 30px 10px 10px; /* Adjust padding to make room for the icon */
+    background-color: #D3BCEB;
+    border: 2px solid #ccc;
+    border-radius: 18px;
+    font-size: 13px;
+}
+
+/* Name section */
+.name {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+/* Button styling */
+button {
+    width: 40%;
+    padding: 10px;
+    background: linear-gradient(to right, rgb(176, 224, 243), rgb(192, 150, 231));
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-left: 120px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(to right, rgb(192, 150, 231), rgb(176, 224, 243));
+}
+
+/* Paragraph styling */
+p {
+    color: white;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Span styling */
+span {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+span:hover {
+    color: lightgreen;
+}
+
+/* Extra styles for input fields when focused */
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: white;
+    border-width: 2px;
+    outline: none;
+}
+
+/* General styles for all screens */
+.container {
+    width: 100%; /* Make container full width */
+}
+
+/* Styles for screens wider than 768px */
+@media (min-width: 768px) {
+    form {
+        width: 450px; /* Maintain original width */
+    }
+    
+    .icon-close {
+        top: 20px; /* Position the close icon */
+        right: 20px;
+    }
+}
+
+/* Styles for screens between 481px and 768px */
+@media (max-width: 768px) and (min-width: 481px) {
+    form {
+        width: 90%; /* Make form responsive */
+    }
+    
+    .icon-close {
+        top: 15px; /* Adjust icon position */
+        right: 15px;
+    }
+}
+
+/* Styles for screens 480px and below */
+@media (max-width: 480px) {
+    form {
+        width: 95%; /* Adjust form for smaller screens */
+        padding: 15px; /* Reduce padding */
+    }
+    
+    .icon-close {
+        top: 10px; /* Adjust icon position */
+        right: 10px;
+    }
+    
+    h2 {
+        font-size: 24px; /* Adjust heading size */
+    }
+    
+    button {
+        width: 100%; /* Make button full width */
+        margin-left: 0; /* Remove left margin */
+    }
+}

@@ -1,0 +1,216 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: url('Background.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.back-button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: white; /* Text color */
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none; /* Remove underline */
+    padding: 10px 20px; /* Padding for better appearance */
+    background-color: #D3BCEB; /* Background color */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor */
+    display: flex; /* Display as a block */
+    flex-direction: row;
+    margin: 25px 0px 0px 35px; /* Space above */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:hover {
+    background-color: #A085BF; /* Darker on hover */
+}
+
+img {
+    height: 20vh;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+/* Container to center form */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.contents{
+    background-color: #A085BF;
+    padding: 20px;
+    border-radius: 20px;
+    width: 430px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* User switch container */
+.userSwitch {
+    display: flex;
+    justify-content: space-around; /* Space evenly between links */
+    margin-bottom: 20px;
+    border-bottom: 2px solid white; /* A solid border at the bottom */
+    transition: background-color 0.3s ease; /* Smooth background transition */
+}
+
+/* Individual link styling */
+.userSwitch div {
+    flex: 1; /* Allow the divs to grow equally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* Change cursor to pointer */
+}
+
+.userSwitch div a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px; /* Add padding for clickable area */
+}
+
+.userSwitch div:hover {
+    background-color: #bca7d4;
+}
+
+/* Labels */
+label {
+    color: white;
+    margin-top: 15px;
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight: 550;
+}
+
+/* Input containers for the icons */
+.input-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.input-container i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 18px;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 30px 10px 10px; /* Adjust padding to make room for the icon */
+    margin: 10px 0;
+    background-color: #D3BCEB;
+    border: 2px solid #ccc;
+    border-radius: 18px;
+    font-size: 13px;
+}
+
+/* Button styling */
+button {
+    width: 40%;
+    padding: 10px;
+    background: linear-gradient(to right, rgb(176, 224, 243), rgb(192, 150, 231));
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-left: 120px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(to right, rgb(192, 150, 231), rgb(176, 224, 243));
+}
+
+/* Forgot password link */
+.forgotpassword {
+    color: white;
+    margin-left: 10px;
+    margin-bottom: 40px;
+}
+
+/* Create account link */
+.createaccount {
+    color: white;
+    margin-top: 20px;
+    text-align: center;
+}
+
+span {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+span:hover {
+    color: lightgreen;
+}
+
+/* Extra styles for input fields when focused */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: white;
+    border-width: 2px;
+    outline: none;
+}
+
+/* Centering the container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Keep full height of the viewport */
+    position: relative; /* To position forms absolutely */
+    overflow: hidden; /* Prevent overflow */
+}
+
+/* Form containers */
+.form-container {
+    position: absolute;
+    width: 100%;
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+#admin {
+    opacity: 0;
+    transform: translateX(100%); /* Start off-screen to the right */
+    display: none; /* Initially hidden */
+}
+
+#user {
+    opacity: 1; /* Fully visible */
+    transform: translateX(0); /* Fully in place */
+}
+
+/* Ensures only one form is visible at a time */
+.form-container.hidden {
+    display: none; /* Prevents form from being displayed during transitions */
+}
+

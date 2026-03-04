@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align items from the top */
+    font-family: 'Arial', sans-serif;
+    background: url('Background.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Style for the Manage Venues container */
+.manageVenues {
+    background-color: white;
+    padding: 30px;
+    margin: 90px auto 30px auto; /* Adjust the top margin to leave space for the fixed header */
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 550px;
+    font-family: 'Arial', sans-serif;
+    transition: all 0.2s ease-in-out;
+}
+
+
+/* Heading style */
+.manageVenues h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center; /* Centered heading */
+    color: #333;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Style for labels */
+label {
+    display: block; /* Block display for better alignment */
+    margin-bottom: 5px; /* Spacing below labels */
+    font-size: 16px;
+    color: #555;
+}
+
+/* Style for input fields and select dropdowns */
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%; /* Full width */
+    padding: 10px; /* Padding for better spacing */
+    margin-bottom: 15px; /* Spacing between fields */
+    border: 1px solid #ccc; /* Border for input fields */
+    border-radius: 8px; /* Rounded corners */
+    font-size: 16px; /* Font size */
+    font-family: 'Arial', sans-serif;
+    transition: border-color 0.3s; /* Transition for border color */
+}
+
+/* Change border color on focus */
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #4CAF50; /* Green border on focus */
+    outline: none; /* Remove default outline */
+}
+
+.avail-container {
+    display: flex;
+    flex-direction: row;
+}
+
+/* Style for the checkbox */
+input[type="checkbox"] {
+    /* Remove default appearance and add custom styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px; /* Increase width */
+    height: 20px; /* Increase height */
+    background-color: #e6e6e6; /* Background color */
+    border: 2px solid #333; /* Dark border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor */
+    margin-left: 10px; /* Spacing */
+    position: relative; /* Position for the check mark */
+    transition: background-color 0.3s, box-shadow 0.3s; /* Smooth transition */
+}
+
+/* Style for checked state */
+input[type="checkbox"]:checked {
+    background-color:#45a049; /* Green background on check */
+    border-color: #45a049;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Darker shadow */
+}
+
+/* Adding a check mark */
+input[type="checkbox"]:checked::after {
+    content: "✔"; /* Check mark symbol */
+    font-size: 15px;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centering */
+}
+
+/* Style for the submit button */
+button[type="submit"] {
+    background-color: #4CAF50; /* Green background */
+    color: white; /* White text */
+    padding: 12px 20px; /* Padding for button */
+    border: none; /* Remove border */
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 16px; /* Font size */
+    transition: background-color 0.3s; /* Transition for background color */
+    width: 100%; /* Full width */
+    margin-top: 10px;
+}
+
+/* Change button background on hover */
+button[type="submit"]:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+/* Responsive styling */
+@media (max-width: 600px) {
+    .manageVenues {
+        width: 90%; /* Wider on smaller screens */
+        padding: 20px; /* Reduce padding */
+    }
+
+    .manageVenues h3 {
+        font-size: 20px; /* Smaller heading */
+    }
+
+    label,
+    input[type="text"],
+    input[type="number"],
+    select,
+    button[type="submit"] {
+        font-size: 14px; /* Smaller font size */
+    }
+}

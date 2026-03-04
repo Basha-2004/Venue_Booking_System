@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIT Venue Booking</title>
+    <link rel="stylesheet" href="AdminMain.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="VIT Venue Booking">
+            <nav>
+                <ul class="nav-items">
+                    <li><a href="Booking_Requests.php" target="content-frame">Booking Requests</a></li>
+                    <li><a href="Manage_venues.php" target="content-frame">Manage Venues</a></li>
+                    <li><a href="Existing_Venues.php" target="content-frame">Existing Venues</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="profile">
+            <img src="vit-pics/user.png" alt="Profile Pic" id="profileImg" class="innerProfile">
+            <div class="profile-menu" id="profileDropdown">
+                <div class="profileMenu-content">
+                    <div class="profile-user-info">
+                        <img src="vit-pics/user.png" alt="Profile Pic" id="profileImg" class="innerProfile">
+                        <h3>ADMIN</h3>
+                    </div>
+                    <hr>
+                    <a href="#" class="profileMenu-content-link" id="view-profile" onclick="viewProfile(event)">
+                        <i class="far fa-user-circle"></i>
+                        <p>Admin Details</p>
+                    </a>
+                    <a href="#" class="profileMenu-content-link" id="edit-profile" onclick="editProfile(event)">
+                        <i class="fas fa-user-edit"></i>
+                        <p>Update Password</p>
+                    </a>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+        <div id="userInfoContainer-view" class="user-info-container-view">
+            <div class="user-information">
+                <form action="AdminMain.php" method="get">
+                    <div class="user-info">
+                        <div><h1>Admin Details</h1></div>
+                        <div><img src="vit-pics/user.png" alt="Profile Pic" class="innerProfile"></div>
+                    </div>
+                    <hr>
+                    <div class="view-info">
+                        <table>
+                            <tr>
+                                <td><label>Admin ID</label></td>
+                                <td><span id="userName"></span></td>
+                            </tr>
+                            <tr>
+                                <td><label>Password</label></td>
+                                <td><span id="password"></span></td>
+                            </tr>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="userInfoContainer-edit" class="user-info-container-edit">
+            <div class="user-information">
+                <form action="javascript:void(0);" onsubmit="event.preventDefault(); updateUserData();">
+                    <div class="user-info">
+                        <h1>Update Password</h1>
+                        <div>
+                            <img src="vit-pics/user.png" alt="Profile Pic" class="innerProfile" id="profileImage" style="transform: translateX(35px);">
+                            <i class="fas fa-edit" id="uploadProfilePicButton" onclick="showUploadPopup()"></i>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="update-info">
+                        <label>Password</label>
+                        <div>
+                            <input type="password" id="editPassword">
+                            <i class="fas fa-eye-slash icon" id="toggleeditPassword" onclick="toggleeditPasswordVisibility()"></i>
+                        </div>                        
+                        <div class="error-message" id="editPasswordError"></div>
+                        <label>Confirm Password</label>
+                        <div>
+                            <input type="password" id="editconfirmPassword">
+                            <i class="fas fa-eye-slash icon" id="toggleeditconfirmPassword" onclick="toggleeditconfirmPasswordVisibility()"></i>
+                        </div>                        
+                        <div class="error-message" id="editconfirmPasswordError"></div>
+                        <div class="update-btn">
+                            <button type="submit" class="btn">Update</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="uploadPopup" class="popup" style="display: none;">
+            <div class="popup-content">
+                <span class="close" onclick="closeUploadPopup()">&times;</span>
+                <div>
+                    <h2>Upload Profile Pic</h2>
+                    <form id="uploadForm" action="AdminMain.php" method="post" enctype="multipart/form-data">
+                        <input type="file" name="profile_image" accept=".png, .jpeg, .jpg" required>
+                        <button type="submit" class="Upload-btn">Upload</button>
+                    </form>
+                    <span id="uploadSuccess"></span>
+                </div>
+            </div>
+        </div>  
+        <div id="successPopup" class="popup" style="display:none;">
+            <div class="popup-content">
+                <div class="checkmark">✔</div>
+                <p>Profile Updated Successfully!</p>
+            </div>
+        </div>                         
+    </header>
+    <div class="content">
+        <iframe src="Booking_Requests.php" name="content-frame" frameborder="0"></iframe>
+    </div>
+    <script src="AdminMain.js"></script>
+</body>
+</html>
+
+

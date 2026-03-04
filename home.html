@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIT Venue Booking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="page-content">
+        <div class="venue-section">
+            <div class="venue-header">
+                <div class="content-header">
+                    <h2>Venues</h2>
+                    <p>Book Your Venue</p>
+                </div>
+                <div class="phone-image">
+                    <img src="vit-pics/Booking.png" alt="Booking App Illustration">
+                </div>
+            </div>
+            <div class="venue-display">
+                <div>
+                    <i class="fas fa-chevron-left" id="prev-arrow"></i>
+                </div>
+                <div class="venuecard-display">
+                    <div class="venue-card" onclick="window.location.href='Gallery_rooms.html';" target="content-frame">
+                        <img src="vit-pics/galleryroom.jpeg" alt="Gallery Rooms">
+                        <p>Gallery Rooms</p>
+                    </div>
+                    <div class="venue-card" onclick="window.location.href='Auditorium.html';" target="content-frame">
+                        <img src="vit-pics/auditorium.jpeg" alt="Auditorium">
+                        <p>Auditorium</p>
+                    </div>
+                    <div class="venue-card" onclick="window.location.href='Class_rooms.html';" target="content-frame">
+                        <img src="vit-pics/classroom.jpeg" alt="Class Rooms">
+                        <p>Class Rooms</p>
+                    </div>
+                    <div class="venue-card" onclick="window.location.href='Amphitheatre.html';" target="content-frame">
+                        <img src="vit-pics/amphitheatre.jpg" alt="Amphitheatre">
+                        <p>Amphitheatre</p>
+                    </div>
+                    <div class="venue-card" onclick="window.location.href='Seminar_halls.html';" target="content-frame">
+                        <img src="vit-pics/seminar_hall.jpeg" alt="Seminar Halls">
+                        <p>Seminar Halls</p>
+                    </div>
+                </div>
+                <div>
+                    <i class="fas fa-chevron-right" id="next-arrow"></i>
+                </div>
+            </div>             
+        </div>
+    </div>
+    <script src="home.js"></script>        
+</body>
+</html>

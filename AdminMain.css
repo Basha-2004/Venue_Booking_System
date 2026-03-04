@@ -1,0 +1,413 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0px 0px 10px 0px;
+    padding: 10px 20px;
+    background: linear-gradient(to right, rgb(192, 150, 231), rgb(176, 224, 243));
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+    max-height: 50px;
+    margin-right: 20px;
+    filter: brightness(0) invert(1);
+}
+
+.nav-items {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-items a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 5px;
+    position: relative; /* Added to position the ::before relative to the link */
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-items a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    transform: scaleX(0);
+    transform-origin: left; /* Start the animation from the left */
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-items a:hover::before {
+    transform: scaleX(1); /* The underline will grow from left to right */
+}
+
+.profile {
+    position: relative;
+    display: inline-block;
+}
+
+#profileImg {
+    cursor: pointer;
+    width: 50px; /* Adjust size as needed */
+    height: 50px; /* Adjust size as needed */
+    border-radius: 50%; /* Circular profile image */
+    margin-right: 20px;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    top: 68px;
+    right: 20px;
+    border-radius: 4px;
+    padding: 15px;
+    background-color: white;
+    min-width: 270px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.profile:hover .profile-menu {
+    display: block;
+}
+
+.profile-menu.show {
+    display: block;
+    opacity: 1;
+    transition: opacity 0.3s ease-in;
+}
+  
+.profile-menu.hide {
+    opacity: 0;
+    transition: opacity 0.3s ease-out; /* Hides after 2 seconds */
+}
+
+.profile-user-info {
+    display: flex;
+    align-items: center;
+}
+
+.profile-user-info h3 {
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+}
+
+.profile-user-info img {
+    width: 60px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.profileMenu-content hr{
+    border: 0;
+    height: 2px;
+    width: 100%;
+    background: #ccc;
+    margin: 15px 0 10px;
+}
+
+.profileMenu-content-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #525252;
+    margin: 12px 0;
+}
+
+.profileMenu-content-link i {
+    width: 40px;
+    font-size: 22px;
+    border-radius: 50%;
+    padding: 8px;
+    margin-right: 15px;
+}
+
+.profileMenu-content-link p {
+    width: 100%;
+    font-family: "Roboto", sans-serif;
+}
+
+.profileMenu-content-link:hover p {
+    font-weight: 600;
+}
+
+.profileMenu-content-link:hover {
+    background-color: rgb(213, 213, 213,0.3);
+    border-radius: 4px;
+}
+
+.profileMenu-content button {
+    background-color: #f36156; /* Red background */
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: "Roboto", sans-serif;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.profileMenu-content button:hover {
+    background-color: #d32f2f; /* Darker red on hover */
+}
+
+.user-info-container-view, .user-info-container-edit {
+    position: fixed; /* Use fixed positioning for better control */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    width: 500px;
+    border-radius: 4px;
+    max-height: 0; /* Start hidden */
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; /* Smooth transition */
+    opacity: 0; /* Start hidden */
+    transform: translate(-50%, -50%); /* Center the container */
+    z-index: 100; /* Ensure it's above the dimmer */
+}
+
+
+.user-info-container-view.open-user-info, .user-info-container-edit.open-user-info{
+    max-height: 1100px; /* Allow enough space for content */
+    opacity: 1; /* Fade in */
+    
+}
+
+.user-information {
+    background: rgb(255, 255, 255,0.9);
+    border-radius: 8px;
+    padding: 25px;
+    margin: 10px;
+}
+
+.user-info{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user-info h1{
+    font-family: 'Montserrat' , sans-serif;
+    color: rgb(185, 131, 235);
+    font-size: 2rem;
+    text-align: center;
+    margin: 20px 0px 15px 20px;
+}
+
+.innerProfile {
+    width: 80px;
+    height: 80px;
+    margin-right: 20px;
+    border-radius: 50%;
+    box-shadow: 0px 0px 1px 2px rgba(209, 209, 209, 0.4);
+}
+
+.user-info-container hr{
+    border: 0;
+    height: 2px;
+    width: 100%;
+    background: #ccc;
+    margin: 15px 0 0px 0px;
+}
+
+/* Table styling */
+.user-information table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: none;
+    overflow: hidden;
+    font-family: 'Roboto', sans-serif;
+}
+
+.user-information table td {
+    padding: 15px;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 1rem;
+}
+
+/* Label styling */
+.user-information table td label {
+    color: #656565;
+    font-family: "Roboto", sans-serif;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+/* Span (value) styling */
+.user-information table td span {
+    color: #070707;
+    font-family: 'Montserrat' , sans-serif;
+    font-size: 1em;
+}
+
+/* Button to toggle password visibility */
+.user-information table td i {
+    position: fixed;
+    padding: 7px 15px;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.user-information table td button:hover {
+    background-color: #2980b9;
+}
+
+.update-info {
+    transition: all .5s ease-in;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.user-information label {
+    color: #777;
+    font-family: "Roboto", sans-serif;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 20px 0px 10px 4px;
+}
+
+.user-information input {
+    border: 0;
+    border-bottom: 2px solid rgb(185, 131, 235);
+    width: 100%;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    padding: 8px;
+    margin: 8px 0px 20px 2px;
+    color: #070707;
+    outline: none;
+}
+
+.update-info i {
+    position: absolute; /* Position the icon absolutely */
+    right: 20px; /* Right padding for the icon */
+    top: 40%; /* Center vertically */
+    transform: translateY(-50%); /* Adjust to truly center the icon */
+    cursor: pointer; /* Change cursor to pointer */
+    color: #888; /* Color of the icon */
+    font-size: 18px; /* Size of the icon */
+    pointer-events: auto; /* Ensure it captures pointer events */
+}
+
+.update-info div {
+    position: relative; /* Ensure relative positioning for the icon */
+}
+
+.update-btn {
+    display: flex;
+    justify-content: center; /* Center the buttons horizontally */
+    align-items: center; /* Center the buttons vertically if needed */
+    margin-top: 20px; /* Add space above the buttons */
+}
+
+.btn, .Upload-btn {
+    font-family: "Roboto", sans-serif;
+    text-transform: uppercase;
+    font-size: 15px;
+    border: 0;
+    color: #fff;
+    background: rgb(185, 131, 235);
+    padding: 7px 15px;
+    box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, .2);
+    cursor: pointer;
+    margin: 0px 0px 0px 4px;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin: -14px 0px 4px 4px;
+}
+
+.user-info i {
+    color: rgb(185, 131, 235);
+    font-size: 20px;
+    transform: translateY(-2px);
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+
+.popup-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.popup-content .checkmark {
+    font-size: 48px;
+    color: #28a745;
+    animation: pop-in 0.3s ease-in-out;
+}
+
+.popup-content p {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #333;
+}
+
+.content {
+    flex-grow: 1;
+    background-color: #ffffff;
+}
+
+.content iframe {
+    position: fixed;
+    width: 100%;
+    height: 100vh; /* Full viewport height minus the header height */
+    border: none;
+}
+
+.page-content{
+    margin-right: 10px;
+    padding: 5px;
+    border: 4px solid white;
+    border-width: 4px 0px 0px 0px;
+    border-style: solid;
+    border-color: rgb(111, 187, 231);
+    border-radius: 4px;
+    background-color: white;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+}

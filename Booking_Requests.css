@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: url('Background.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.bookingRequests {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    width: 1300px;
+    margin: 60px auto;
+    transition: all 0.3s ease-in-out;
+    font-family: 'Arial', sans-serif;
+}
+
+.bookingRequests h3 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    text-align: center;
+    color: blueviolet;
+    font-weight: 600;
+}
+
+.bookingRequests {
+    display: block; /* Enable scrollable container */
+    max-height: 300px; /* Limit table body height */
+    overflow-y: auto; /* Add vertical scrolling */
+}
+
+.bookingRequests table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 16px;
+    text-align: left;
+}
+
+.bookingRequests thead th {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border: 1px solid #ddd;
+    position: sticky; /* Make header sticky */
+    top: 0; /* Stick header to the top of the scrollable area */
+    z-index: 1; /* Ensure it appears above the table body rows */
+}
+
+.bookingRequests tbody td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+.bookingRequests tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.bookingRequests tbody tr:hover {
+    background-color: #f3f3f3;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.bookingRequests td, .bookingRequests th {
+    text-align: center;
+}
+
+.bookingRequests thead, .bookingRequests tbody tr {
+    display: table; /* Maintain proper alignment of columns */
+    width: 100%; /* Ensure consistent column widths */
+    table-layout: fixed; /* Prevent column resizing issues */
+}
+
+/* Button styling for actions */
+a {
+    text-decoration: none;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+a[id="accept"] {
+    background-color: rgb(83, 192, 83);
+}
+
+a[id="reject"] {
+    background-color: #e74c3c;
+}
+
+/* Button hover effect */
+a[id="accept"]:hover {
+    background-color: rgb(26, 178, 26);
+}
+
+a[id="reject"]:hover {
+    background-color: #c0392b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .bookingRequests th, .bookingRequests td {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .bookingRequests h3 {
+        font-size: 20px;
+    }
+}
+
+
+/* Keyframes for fade-in animation */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Optional: Add spacing between Accept and Reject links */
+td a + a {
+    margin-left: 10px;
+}
+
+/* Styling for dimmed overlay and modal alignment */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    z-index: 999;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    text-align: center;
+    display: none;
+}
+
+.checkmark {
+    font-size: 50px;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.crossmark {
+    font-size: 50px;
+    color: red;
+    margin-bottom: 10px;
+}
+
+.rejection-container {
+    width: 450px;
+    padding: 20px;
+    background: #fff;
+    position: fixed;
+    border-radius: 4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+}
+
+/* Heading Styles */
+h3 {
+    color: #ff4757;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* Label Styles */
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #333;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Textarea Styles */
+textarea {
+    width: 96%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    resize: none;
+    height: 150px;
+    background-color: #fafafa;
+}
+
+/* Button Styles */
+button {
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #e84118;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+
+    label {
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+}

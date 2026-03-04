@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: url('Background.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; /* Ensures full viewport height */
+}
+
+.container-nav-items{
+    list-style: none;
+    display: flex;
+    gap: 60px;
+}
+
+.container-nav-items li{
+    position: relative;
+}
+
+.container-nav-items a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 5px;
+    transition: all 0.3s ease-in-out;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.container {
+    width: 100%; /* Slightly wider for more content space */
+    max-width: 1200px; /* Restrict the maximum width for large screens */
+    margin: 85px auto; /* Adjusted margin to account for fixed header */
+    background-color: rgba(255, 255, 255, 0.7); /* Lighter opacity for readability */
+    padding: 30px; /* Increased padding for more space around content */
+    border: 2px solid rgb(66, 169, 209,0.6);
+    border-width: 4px 0px 0px 0px;
+    border-radius: 4px; /* Softer border radius */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* More pronounced shadow for better depth */
+}
+
+.container-header {
+    background: linear-gradient(to right, rgb(176, 224, 243) ,rgb(192, 150, 231));
+    margin-bottom: 10px;
+    border-radius: 8px;
+    padding: 15px 0px 5px 0px;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.quick-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0px 10px 0px;
+    padding: 10px 10px;
+    border-radius: 4px;
+    position: relative;
+}
+
+.quick-links span {
+    margin-left: 40px;
+}
+
+/* Headings for sections */
+.section h2 {
+    background-color: rgb(66, 169, 209,0.6); /* More vibrant color */
+    color: #fff;
+    font-size: 20px;
+    padding: 10px; /* More padding for easier readability */
+    border-radius: 8px; /* Slightly more rounded corners */
+    margin-bottom: 15px; /* Create space between the heading and content */
+    text-align: center; /* Center the section headings for better visual structure */
+}
+
+.about-vsb ,.scope ,.vision{
+    width: 100%;
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.about-vsb p, .scope li, .vision p, .scope li strong, .fac-container li{
+    margin: 8px 0; /* More spacing between paragraphs */
+    font-size: 16px; /* Slightly larger font size for better readability */
+    line-height: 2; /* Improve line spacing */
+    color: #333; /* Darker color for better contrast */
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.scope li, .fac-container li {
+    text-align: left;
+    margin-left: 30px;
+}
+
+.facilities-section {
+    display: flex;
+    justify-content: center;
+    gap:10px;
+}
+
+.fac-container {
+    width: 20%;
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: left;
+    font-weight: bold;
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 95%; /* Expand the width on smaller screens */
+        padding: 20px; /* Slightly reduce padding */
+        margin: 80px auto; /* Adjust margin for smaller screen space */
+    }
+
+    .section h2 {
+        font-size: 18px; /* Slightly smaller headings on mobile */
+        padding: 10px; /* Less padding for smaller screens */
+    }
+
+    .contact-info p {
+        font-size: 14px; /* Smaller font size for better mobile view */
+    }
+
+    header {
+        padding: 15px 20px; /* Reduce header padding for mobile */
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIT Venue Booking</title>
+    <link rel="stylesheet" href="Signup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <img src="websitelogo.png" alt="VIT-Venue-Booking" onclick="window.location.href='index.html';">
+    <a href="#" id="backButton" class="back-button">Back</a>
+    <div class="container">
+        <form id="createAccountForm" action="Signup.php" method="POST" autocomplete="on">
+            <h2>Create Your Account</h2>
+            <div>
+                <div class="name">
+                    <div style="margin-right: 10px;">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter First Name" required>
+                    </div>
+                    <div style="margin-left: 10px;">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter Last Name" required>
+                    </div>
+                </div>
+                <div class="other">
+                    <label for="username">Username</label>
+                    <div class="input-container">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" placeholder="Create Username (e.g. registration ID)" required>
+                    </div>
+
+                    <label for="phone">Phone Number</label>
+                    <div class="input-container">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" pattern="[0-9]{10}" required>
+                    </div>
+    
+                    <label for="email">Email</label>
+                    <div class="input-container">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter Your Email (e.g. college mail ID)" required>
+                    </div>
+
+                    <label for="password">Password</label>
+                    <div class="input-container">
+                        <i class="fas fa-lock" id="togglePassword"></i>
+                        <input type="password" id="password" name="password" placeholder="Create Password" required>
+                    </div>
+    
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-container">
+                        <i class="fas fa-lock" id="toggleConfirmPassword"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+    
+                    <div style="color: rgb(253, 27, 27); margin-left: 10px; font-size: 13px;" id="errorMessage"></div>
+                </div>
+                <div class="bp">
+                    <button type="submit" id="submitBtn">Create Account</button>
+    
+                    <p>Already have an account? <span onclick="window.location.href='Login.html';"><b>Login!</b></span></p>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="Signup.js"></script>
+</body>
+</html>
